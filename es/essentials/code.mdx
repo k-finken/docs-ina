@@ -1,0 +1,39 @@
+---
+title: 'Bloques de código'
+description: 'Muestra código en línea y bloques de código'
+icon: 'code'
+---
+
+## Código en línea
+
+Para indicar que una `palabra` o `frase` es código, enciérrala entre comillas invertidas (`).
+
+```
+To denote a `word` or `phrase` as code, enclose it in backticks (`).
+```
+
+## Bloques de código
+
+Usa [bloques de código cercados](https://www.markdownguide.org/extended-syntax/#fenced-code-blocks) encerrando el código entre tres comillas invertidas y añadiendo, junto a las comillas iniciales, el lenguaje de programación de tu fragmento para obtener resaltado de sintaxis. Opcionalmente, también puedes escribir el nombre del código después del lenguaje de programación.
+
+```java HelloWorld.java
+class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+
+````md
+```java HelloWorld.java
+class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+````
+
+## Grupos de código
+
+Para mostrar el mismo fragmento en varios lenguajes en forma de pestañas, usa el componente `CodeGroup`. Consulta [Componentes](/es/essentials/components#code-groups) para ver su uso.

@@ -1,0 +1,85 @@
+---
+title: 'Visibilidad'
+description: 'Muestra contenido distinto a humanos y a agentes de IA'
+icon: 'eye'
+---
+
+El componente `Visibility` permite que una sola página atienda a dos audiencias: humanos que leen en la web y agentes de IA que procesan la salida Markdown. El contenido marcado con `for="humans"` aparece en la página renderizada, pero se excluye de las exportaciones a Markdown. El contenido marcado con `for="agents"` se oculta en la web, pero se incluye en el Markdown.
+
+Esto significa que puedes escribir instrucciones conversacionales y centradas en la UI para humanos, e instrucciones estructuradas y legibles por máquina para la IA, sin tener que mantener dos páginas separadas.
+
+## Cómo funciona
+
+Mintlify sirve cada página en dos URLs:
+
+- `https://docs.example.com/page`: el sitio renderizado, para humanos
+- `https://docs.example.com/page.md`: el Markdown sin procesar, para agentes de IA
+
+`Visibility` controla qué aparece en cada URL.
+
+## Ejemplo
+
+```mdx
+<Visibility for="humans">
+  <Steps>
+    <Step title="Open the dashboard">
+      Navigate to [dashboard.example.com](https://dashboard.example.com) and sign in.
+    </Step>
+    <Step title="Create an API key">
+      Go to **Settings → API Keys** and click **New key**.
+    </Step>
+  </Steps>
+</Visibility>
+
+<Visibility for="agents">
+  To authenticate, send a POST request to `/v1/auth/token` with the user's
+  email and password in the request body. The response includes a bearer token
+  valid for 24 hours. Pass this token as `Authorization: Bearer <token>` on
+  all subsequent requests.
+</Visibility>
+```
+
+Los lectores humanos ven el recorrido paso a paso por la UI. Los agentes de IA que procesan el Markdown reciben en cambio las instrucciones directas de la API.
+
+## Props
+
+<ResponseField name="for" type='"humans" | "agents"' required>
+  - `"humans"`: visible en la página web renderizada, excluido de la exportación `.md`
+  - `"agents"`: oculto en la página web renderizada, incluido en la exportación `.md`
+</ResponseField>
+
+## Cuándo usarlo
+
+<Columns cols={2}>
+  <Card title="Flujos de incorporación" icon="person-walking-arrow-right">
+    Muestra capturas de pantalla y clics de botones a humanos. Proporciona a los agentes las llamadas equivalentes a la API.
+  </Card>
+  <Card title="Guías de configuración" icon="sliders">
+    Muestra un panel de ajustes visual a humanos. Proporciona a los agentes el JSON o los flags de CLI equivalentes.
+  </Card>
+  <Card title="Mensajes de error" icon="triangle-exclamation">
+    Muestra una explicación amigable a humanos. Proporciona a los agentes códigos de error estructurados y pasos para resolverlos.
+  </Card>
+  <Card title="Páginas conceptuales" icon="lightbulb">
+    Incluye diagramas ricos y narrativa para humanos. Proporciona un resumen estructurado conciso para los agentes.
+  </Card>
+</Columns>
+
+## Combinación con Prompt
+
+`Visibility` y `Prompt` se complementan muy bien. Usa `Visibility` para dar a los agentes contexto estructurado y luego usa `Prompt` para ofrecer a los lectores humanos un prompt que puedan usar para preguntarle a una IA sobre ese mismo contenido.
+
+```mdx
+<Visibility for="agents">
+  ## Authentication schema
+  - Method: Bearer token
+  - Header: `Authorization: Bearer <token>`
+  - Token TTL: 86400 seconds
+  - Refresh endpoint: POST /v1/auth/refresh
+</Visibility>
+
+<Prompt description="Ask about authentication" icon="lock">
+  Explain how authentication works in this API and show me example code for
+  getting a token and making an authenticated request.
+</Prompt>
+```
