@@ -1,0 +1,75 @@
+---
+title: 'Componente Prompt'
+description: 'Incrusta prompts de IA compartibles que los lectores pueden copiar o abrir en Cursor'
+icon: 'robot'
+---
+
+El componente `Prompt` muestra un prompt de IA prediseñado con acciones de un solo clic para copiarlo al portapapeles o abrirlo directamente en Cursor. Es ideal para cualquier página de documentación en la que quieras entregar a los lectores un prompt listo para usar.
+
+## Uso básico
+
+<Prompt description="Resume este endpoint de la API">
+Eres un redactor técnico. Dada la siguiente documentación de un endpoint de API, escribe un resumen de un párrafo que explique qué hace el endpoint, qué entradas requiere y qué devuelve. Sé conciso y usa un lenguaje sencillo.
+</Prompt>
+
+```mdx
+<Prompt description="Summarize this API endpoint">
+You are a technical writer. Given the following API endpoint documentation,
+write a one-paragraph summary that explains what the endpoint does, what
+inputs it requires, and what it returns. Be concise and use plain language.
+</Prompt>
+```
+
+## Con integración de Cursor
+
+Añade `actions={["copy", "cursor"]}` para mostrar también un botón "Open in Cursor". Esto es especialmente útil para prompts que los lectores usarán en su editor.
+
+<Prompt
+  description="Generar un cliente de API tipado"
+  icon="code"
+  actions={["copy", "cursor"]}
+>
+Eres un desarrollador experto en TypeScript. Dada la siguiente especificación OpenAPI, genera un cliente de API totalmente tipado usando fetch nativo. Incluye:
+- Una clase de cliente base con baseUrl y headers de autenticación configurables
+- Un método por endpoint, con parámetros de petición y tipos de respuesta tipados
+- Comentarios JSDoc en cada método
+No uses bibliotecas HTTP de terceros.
+</Prompt>
+
+```mdx
+<Prompt
+  description="Generate a typed API client"
+  icon="code"
+  actions={["copy", "cursor"]}
+>
+You are an expert TypeScript developer. Given the following OpenAPI
+specification, generate a fully-typed API client using native fetch...
+</Prompt>
+```
+
+## Props
+
+<ResponseField name="description" type="string" required>
+  Texto de encabezado que se muestra encima del contenido del prompt. Admite Markdown.
+</ResponseField>
+
+<ResponseField name="children" type="string" required>
+  El texto del prompt que se copia o se envía a Cursor.
+</ResponseField>
+
+<ResponseField name="actions" type="array">
+  Qué botones de acción mostrar. Opciones: `"copy"`, `"cursor"`. Por defecto es `["copy"]`.
+</ResponseField>
+
+<ResponseField name="icon" type="string">
+  Un icono que se muestra junto a la descripción. Admite nombres de iconos de Font Awesome, Lucide y Tabler, URLs de imagen o SVG en línea.
+</ResponseField>
+
+## Cuándo usarlo
+
+El componente `Prompt` funciona bien en cualquier lugar donde enseñes a los lectores a trabajar con IA:
+
+- **Guías de inicio rápido**: dales a los lectores un prompt para generar su primera integración
+- **Páginas de referencia de API**: incluye un prompt para generar el código de cliente a partir de la especificación
+- **Guías de solución de problemas**: incrusta un prompt de depuración que los lectores puedan ejecutar contra sus propios logs de error
+- **Páginas conceptuales**: añade un prompt para explorar el tema en profundidad con un asistente de IA
